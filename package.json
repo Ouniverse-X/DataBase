@@ -1,0 +1,50 @@
+{
+  "name": "qingxing-campus-bike",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --config frontend/vite.config.ts --host 127.0.0.1",
+    "build": "npm run report && tsc -b && vite build --config frontend/vite.config.ts",
+    "start": "node backend/index.mjs",
+    "db:setup": "node scripts/setup.mjs",
+    "db:migrate": "node scripts/migrate-features.mjs",
+    "db:seed": "node scripts/run-seed-local.mjs",
+    "db:simulate": "node scripts/simulate.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "backup": "node scripts/backup.mjs",
+    "snapshot": "node scripts/snapshot.mjs",
+    "check": "node scripts/check.mjs",
+    "report": "node scripts/render-report.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "format:check": "prettier --check \"frontend/**/*.{ts,tsx,css}\" \"backend/**/*.mjs\" \"config/**/*.mjs\" \"scripts/**/*.mjs\" \"tests/*.{mjs,ts}\""
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.468.0",
+    "mysql2": "^3.15.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.0.4",
+    "marked": "^18.0.14",
+    "prettier": "^3.9.9",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7"
+  }
+}
